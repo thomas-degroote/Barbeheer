@@ -1,9 +1,9 @@
 class Drank:
-    def __init__(self, naam, prijs, vooraad, id=None):
+    def __init__(self, naam, prijs, voorraad, id=None):
         self.id = id
         self.naam = naam
         self.prijs = prijs
-        self.voorraad = vooraad
+        self.voorraad = voorraad
 
     def __str__(self):
         return f"ID: {self.id} | {self.naam} - € {self.prijs} (voorraad = {self.voorraad})"

@@ -7,3 +7,5 @@ class Bestelling:
 
     def __str__(self):
         return f"{self.id} | {self.aantal} x drank {self.drank_id} om {self.tijdstip}"
+
+    
