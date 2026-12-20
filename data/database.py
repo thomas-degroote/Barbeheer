@@ -1,6 +1,7 @@
 import sqlite3
 import config
 from domain.drank import Drank
+from domain.bestelling import Bestelling
 
 def maak_tabellen():
     db_conn = sqlite3.connect(config.DB_PATH)
@@ -55,3 +56,48 @@ def haal_drank_op():
         dranken.append(drank)
 
     return dranken
+
+def prijs_aanpassen(drank_id, nieuwe_prijs):
+    db_conn = sqlite3.connect(config.DB_PATH)
+    cursor = db_conn.cursor()
+
+    cursor.execute(
+        "UPDATE dranken SET prijs = ? WHERE id = ?",
+        (nieuwe_prijs, drank_id)
+    )
+
+    db_conn.commit()
+    db_conn.close()
+
+def voeg_bestelling_toe(bestelling):
+    db_conn = sqlite3.connect(config.DB_PATH)
+    cursor = db_conn.cursor()
+    
+    cursor.execute(
+        "INSERT INTO bestellingen (drank_id, aantal, tijdstip) VALUES (?, ?, ?)",
+        (bestelling.drank_id, bestelling.aantal, bestelling.tijdstip)
+    )
+
+    cursor.execute(
+        "UPDATE dranken SET voorraad = voorraad - ? WHERE id = ?",
+        (bestelling.aantal, bestelling.drank_id)
+    )
+
+    db_conn.commit()
+    db_conn.close()
+
+def haal_bestellingen_op():
+    db_conn = sqlite3.connect(config.DB_PATH)
+    cursor = db_conn.cursor()
+
+    cursor.execute("SELECT id, drank_id, aantal, tijdstip FROM bestellingen")
+    rijen = cursor.fetchall()
+
+    db_conn.close()
+
+    bestellingen = []
+    for rij in rijen:
+        bestelling = Bestelling(rij[1], rij[2], rij[3], rij[0])
+        bestellingen.append(bestelling)
+
+    return bestellingen
