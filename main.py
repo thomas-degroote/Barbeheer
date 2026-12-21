@@ -1,8 +1,6 @@
-import config
-from data.database import maak_tabellen, voeg_drank_toe, haal_drank_op
-from domain.drank import Drank
+from data.database import maak_tabellen
+from ui.menu import start_menu
 
 maak_tabellen()
+start_menu()
 
-for drank in haal_drank_op():
-    print(drank)
