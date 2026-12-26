@@ -6,4 +6,4 @@ class Drank:
         self.voorraad = voorraad
 
     def __str__(self):
-        return f"ID: {self.id} | {self.naam} - € {self.prijs} (voorraad = {self.voorraad})"
+        return f"ID: {self.id} | {self.naam} - € {self.prijs:.2f} (voorraad = {self.voorraad})"
