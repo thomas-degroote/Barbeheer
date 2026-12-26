@@ -47,6 +47,10 @@ def zoek_drank(drank_id):
     return None
 
 def prijs_wijzigen():
+    if len(haal_drank_op()) == 0:
+        print("Er zijn nog geen dranken in de database.")
+        return
+
     toon_dranken()
 
     while True:
@@ -61,6 +65,10 @@ def prijs_wijzigen():
     prijs_aanpassen(drank_id, nieuwe_prijs)
 
 def bestelling_ingeven():
+    if len(haal_drank_op()) == 0:
+        print("Er zijn nog geen dranken in de database.")
+        return
+
     toon_dranken()
 
     while True:
