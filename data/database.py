@@ -101,3 +101,22 @@ def haal_bestellingen_op():
         bestellingen.append(bestelling)
 
     return bestellingen
+
+
+#CSV
+
+def haal_verkoop_per_drank_op():
+    db_conn = sqlite3.connect(config.DB_PATH)
+    cursor = db_conn.cursor()
+
+    cursor.execute("""
+        SELECT dranken.naam, SUM(bestellingen.aantal), SUM(bestellingen.aantal * dranken.prijs)
+        FROM bestellingen
+        JOIN dranken ON bestellingen.drank_id = dranken.id
+        GROUP BY dranken.naam
+    """)
+
+    rijen = cursor.fetchall()
+
+    db_conn.close()
+    return rijen
