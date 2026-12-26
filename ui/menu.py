@@ -50,6 +50,7 @@ def prijs_wijzigen():
 
     while True:
         drank_id = vraag_getal("ID van drank: ")
+        
         if zoek_drank(drank_id) != None:
             break
         else:
@@ -78,6 +79,7 @@ def bestelling_ingeven():
     
     if aantal > drank.voorraad:
         print(f"Voorraad van {drank.naam} is slechts {drank.voorraad} stuks. ")
+        return
 
     tijdstip = datetime.now().strftime("%Y-%m-%d %H:%M")
     voeg_bestelling_toe(Bestelling(drank_id, aantal, tijdstip))
