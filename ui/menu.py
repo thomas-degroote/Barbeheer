@@ -1,3 +1,4 @@
+import math
 from datetime import datetime
 from data.database import voeg_drank_toe, haal_drank_op, prijs_aanpassen, voeg_bestelling_toe, haal_bestellingen_op
 from domain.drank import Drank
@@ -5,19 +6,38 @@ from domain.bestelling import Bestelling
 from data.rapport import maak_verkooprapport
 
 # while lus zodat bij een exception er een nieuw getal wordt opgevraagd.
-def vraag_getal(tekst): 
+def vraag_getal(tekst, minimum=0):
     while True:
         try:
-            return int(input(tekst))
+            getal = int(input(tekst))
         except ValueError:
             print("Geef een geldig getal in.")
+            continue
+
+        if getal >= minimum:
+            return getal
+        print(f"Het getal moet minstens {minimum} zijn.")
+
 
 def vraag_prijs(tekst):
     while True:
         try:
-            return float(input(tekst))
+            prijs = float(input(tekst).replace(",", ".")) # zodat ook komma's geaccepteerd worden
         except ValueError:
             print("Geef een geldige prijs op.")
+            continue
+
+        # isfinite houdt "nan" en "inf" tegen, want float() aanvaardt die
+        if math.isfinite(prijs) and prijs >= 0:
+            return prijs
+        print("Geef een geldige prijs op.")
+
+def vraag_naam(tekst):
+    while True:
+        naam = input(tekst).strip()
+        if naam != "":
+            return naam
+        print("De naam mag niet leeg zijn.")
 
 def toon_dranken():
     dranken = haal_drank_op()
@@ -32,7 +52,7 @@ def toon_dranken():
 # aparte methodes gemaakt voor vraag_prijs en vraag_getal zodat daar eventuele fouten kunnen tegengegaan worden en dat deze methode niet te lang wordt.
 def drank_toevoegen():
 
-    naam = input("Naam: ")
+    naam = vraag_naam("Naam: ")
     prijs = vraag_prijs("Prijs: ")
     voorraad = vraag_getal("Huidige voorraad: ")
 
@@ -84,12 +104,8 @@ def bestelling_ingeven():
         else:
             print("Er bestaat geen drank met dit ID.")
 
-    aantal = vraag_getal("Aantal: ")
+    aantal = vraag_getal("Aantal: ", 1)
 
-    if aantal <= 0:
-        print("Het aantal moet groter zijn dan 0.")
-        return
-    
     if aantal > drank.voorraad:
         print(f"Voorraad van {drank.naam} is slechts {drank.voorraad} stuks. ")
         return
