@@ -2,6 +2,7 @@ from datetime import datetime
 from data.database import voeg_drank_toe, haal_drank_op, prijs_aanpassen, voeg_bestelling_toe, haal_bestellingen_op
 from domain.drank import Drank
 from domain.bestelling import Bestelling
+from data.rapport import maak_verkooprapport
 
 # while lus zodat bij een exception er een nieuw getal wordt opgevraagd.
 def vraag_getal(tekst): 
@@ -91,7 +92,12 @@ def toon_bestellingen():
     if len(bestellingen) == 0:
         print("Er zijn nog geen bestellingen.")
     for bestelling in bestellingen:
-        print(bestelling)
+        drank = zoek_drank(bestelling.drank_id)
+        print(f"{bestelling.id} | {bestelling.aantal} x {drank.naam} om {bestelling.tijdstip}")
+
+def rapport_exporteren():
+    bestandsnaam = maak_verkooprapport()
+    print(f"Rapport opgeslagen op {bestandsnaam}")
 
 def start_menu():
     while True:
@@ -102,6 +108,7 @@ def start_menu():
         print("3. Prijs aanpassen")
         print("4. Bestelling ingeven")
         print("5. Bestellingen tonen")
+        print("6. Verkooprapport exporteren in CSV")
         print("0. Stoppen")
 
         keuze = input("Keuze: ")
@@ -116,8 +123,12 @@ def start_menu():
             bestelling_ingeven()
         elif keuze == "5":
             toon_bestellingen()
+        elif keuze == "6":
+            rapport_exporteren()
         elif keuze == "0":
             print("Tot ziens!")
             break
         else:
             print("Ongeldige keuze.")
+
+
