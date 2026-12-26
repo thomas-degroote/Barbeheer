@@ -39,6 +39,8 @@ def drank_toevoegen():
     nieuwe_drank = Drank(naam, prijs, voorraad)
     voeg_drank_toe(nieuwe_drank)
 
+    print(f"{naam} is toegevoegd.")
+
 
 def zoek_drank(drank_id):
     for drank in haal_drank_op():
@@ -63,6 +65,8 @@ def prijs_wijzigen():
 
     nieuwe_prijs = vraag_prijs("Nieuwe prijs van drank: ")
     prijs_aanpassen(drank_id, nieuwe_prijs)
+
+    print("Prijs aangepast.")
 
 def bestelling_ingeven():
     if len(haal_drank_op()) == 0:
