@@ -65,7 +65,7 @@ RAPPORT_MAP=rapporten
 ## Database
 
 - Plaats de voorbeelddatabase (bar.db) op de locatie die in `DB_PATH` staat.
-Met de standaardinstelling is dat de hoofdmap van het project.
+Met de standaardinstelling is dat de hoofdmap van het project, het is dus aangeraden om `bar.db` in de hoofdmap te plaatsen.
 
 - Bestaat de database niet, dan worden de tabellen automatisch aangemaakt bij het starten.
 
@@ -104,3 +104,7 @@ Barbeheer/
 - De omzet in het rapport wordt berekend met de huidige prijs van een drank.
   Als een prijs wordt aangepast, verandert ook de omzet van oudere bestellingen.
 - Dranken en bestellingen kunnen niet verwijderd worden.
+- Een bestelling bevat één soort drank. Bestelt een klant meerdere dranken,
+  dan wordt elke drank als een aparte bestelling ingegeven.
+  Om dit te verbeteren zou een extra tabel `bestellijnen` nodig zijn.
+- Het is niet mogelijk om in een menu terug te keren.
